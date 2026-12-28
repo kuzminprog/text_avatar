@@ -24,6 +24,7 @@ type Avatar struct {
 	tone  byte
 }
 
+// New - проверяет размер и создаёт аватар по тексту без учёта регистра.
 func New(text string, size int) (Avatar, error) {
 	if size < MinSize || size > MaxSize || size%2 == 0 {
 		return Avatar{}, ErrSize
@@ -42,7 +43,7 @@ func New(text string, size int) (Avatar, error) {
 	}, nil
 }
 
-// generate - генерирует сетку аватара
+// generate - строит зеркально симметричную сетку по хешу текста.
 func generate(hash [sha256.Size]byte, size int) [][]bool {
 	grid := make([][]bool, size)
 	center := size / 2
@@ -74,14 +75,17 @@ func generate(hash [sha256.Size]byte, size int) [][]bool {
 	return grid
 }
 
+// Size - возвращает длину стороны сетки в клетках.
 func (a *Avatar) Size() int {
 	return len(a.cells)
 }
 
+// Tone - возвращает значение для выбора цвета из палитры.
 func (a *Avatar) Tone() byte {
 	return a.tone
 }
 
+// Filled - показывает, закрашена ли клетка с координатами x и y.
 func (a *Avatar) Filled(x, y int) bool {
 	return a.cells[y][x]
 }
